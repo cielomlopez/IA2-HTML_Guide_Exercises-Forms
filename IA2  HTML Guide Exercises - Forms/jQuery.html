@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery Demo</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        #box {
+            width: 200px;
+            height: 100px;
+            background: lightblue;
+            margin-top: 10px;
+        }
+        .highlight {
+            border: 3px solid red;
+        }
+        #panel {
+            background: #eee;
+            padding: 10px;
+            margin-top: 10px;
+        }
+    </style>
+
+    <script>
+        $(document).ready(function(){
+
+            $("#demo").text("Hello jQuery!");
+            $("#demo").css({
+                color: "white",
+                backgroundColor: "black",
+                padding: "10px"
+            });
+
+            $("#name").val("John Doe");
+
+            $("#demo").append(" Extra text!");
+            $("#demo").prepend("Start ");
+
+            $("#demo").mouseover(function(){
+                $(this).css("color", "red");
+            });
+
+            $("#demo").click(function(){
+                $(this).text("You clicked me!");
+            });
+
+            $("#btn").click(function(){
+                $("#demo").toggle();
+                $("#demo").toggleClass("highlight");
+                $("#box").fadeToggle();
+                $("#panel").slideToggle();
+            });
+
+        });
+    </script>
+</head>
+
+<body>
+
+<input type="text" id="name"><br><br>
+
+<button id="btn">Click Me</button>
+
+<p id="demo"></p>
+
+<div id="box"></div>
+
+<div id="panel">Sliding panel content</div>
+
+</body>
+</html>

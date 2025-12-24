@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Form Examples</title>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+    body { font-family: Arial; line-height: 1.8; }
+    .error { border: 2px solid red; }
+</style>
+</head>
+
+<body>
+
+<!-- BASIC LOGIN FORM -->
+<h3>Login Form</h3>
+<form id="loginForm">
+    <label>Username:</label>
+    <input type="text" id="username" required><br>
+
+    <label>Password:</label>
+    <input type="password" id="password" required>
+    <button type="button" onclick="togglePwd()">Show/Hide</button><br><br>
+
+    <button type="submit">Login</button>
+</form>
+
+<hr>
+
+<!-- EMAIL -->
+<label>Email:</label>
+<input type="email" placeholder="Enter your email">
+
+<hr>
+
+<!-- RADIO BUTTONS -->
+<p>Choose your role:</p>
+<input type="radio" name="role" value="student"> Student
+<input type="radio" name="role" value="teacher"> Teacher
+
+<hr>
+
+<!-- CHECKBOX -->
+<p>Select your interests:</p>
+<input type="checkbox" value="HTML"> HTML
+<input type="checkbox" value="CSS"> CSS
+
+<hr>
+
+<!-- SELECT -->
+<label>Country:</label>
+<select>
+    <option>Philippines</option>
+    <option>United States</option>
+    <option>Japan</option>
+</select>
+
+<hr>
+
+<!-- TEXTAREA WITH COUNTER -->
+<p>Bio:</p>
+<textarea id="bio" maxlength="100"></textarea>
+<p id="count">0/100</p>
+
+<hr>
+
+<!-- SIMPLE VALIDATION -->
+<h3>Form Validation</h3>
+<form id="formCheck">
+    <input type="text" id="name" placeholder="Name">
+    <button type="submit">Submit</button>
+</form>
+
+<!-- JAVASCRIPT -->
+<script>
+/* Login submit */
+document.getElementById("loginForm").addEventListener("submit", function(event){
+    event.preventDefault();
+    alert("Login submitted!");
+});
+
+/* Toggle password */
+function togglePwd(){
+    const pwd = document.getElementById("password");
+    pwd.type = pwd.type === "password" ? "text" : "password";
+}
+
+/* Character counter */
+$("#bio").on("input", function(){
+    $("#count").text($(this).val().length + "/100");
+});
+
+/* jQuery form validation */
+$("#formCheck").submit(function(e){
+    e.preventDefault();
+    if($("#name").val() === ""){
+        $("#name").addClass("error");
+    } else {
+        $("#name").removeClass("error");
+        alert("Form submitted!");
+    }
+});
+</script>
+
+</body>
+</html>
